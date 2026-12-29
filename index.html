@@ -52,8 +52,9 @@ ps:{location:"کوه دراز کلی، بهارک ولسوالي، بدخشان 
 };
 function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(dict[key])el.textContent=dict[key]});document.title=lang==="en"?"Hamidi Scientific Academy | آموزشگاه علمی حمیدی":"آموزشگاه علمی حمیدی | Hamidi Scientific Academy"}
 document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
-document.getElementById("menu").addEventListener("click",()=>{const n=document.getElementById("mobileLinks");n.hidden=!n.hidden});
-document.querySelectorAll("#mobileLinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mobileLinks").hidden=true));
-document.getElementById("year").textContent=new Date().getFullYear();\nsetLanguage("fa");
+document.getElementById("menu").addEventListener("click",()=>{const n=document.getElementById("mobileLinks");n.hidden=!n.hidden;document.getElementById("menu").setAttribute("aria-expanded",String(!n.hidden));});
+document.querySelectorAll("#mobileLinks a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("mobileLinks").hidden=true;document.getElementById("menu").setAttribute("aria-expanded","false");}));
+document.getElementById("year").textContent=new Date().getFullYear();
+setLanguage(document.getElementById("language").value || "fa");
 </script>
 </body></html>
